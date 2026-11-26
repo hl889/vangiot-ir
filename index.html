@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VangIoT 五金智造 · 通用机械五金管理系统 MES+ERP</title>
+<meta name="description" content="Ironware 通用机械五金管理系统 V4.9：面向中小机械五金制造企业的集成化 MES + ERP 平台。以单据流驱动业务流、业务流驱动财务流，覆盖销售、采购、生产、质量、财务完整闭环，业财融合，212 项自动化测试验证。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23e4e9f2'/%3E%3Cpath d='M32 12 a10 10 0 1 0 0 20 a10 10 0 1 0 0-20 M32 22 m-4 0 a4 4 0 1 0 8 0 a4 4 0 1 0-8 0' fill='%232f6df6'/%3E%3Cpath d='M32 8 v6 M32 40 v6 M20 32 h-6 M44 32 h6 M23 15 l4 4 M41 15 l-4 4 M23 45 l4-4 M41 45 l-4-4' stroke='%232f6df6' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Nunito+Sans:wght@400;600;700;800&amp;family=Noto+Sans+SC:wght@400;500;700&amp;display=swap">
+<style>
+:root{
+  --bg:#e4e9f2;
+  --dark:#c4cad7;
+  --light:#ffffff;
+  --ink:#252c40;
+  --ink-2:#5b6580;
+  --ink-3:#8791a7;
+  --accent:#2f6df6;
+  --ok:#10a173;
+  --warn:#d98a26;
+
+  --raise:9px 9px 22px var(--dark), -9px -9px 22px var(--light);
+  --raise-sm:5px 5px 13px var(--dark), -5px -5px 13px var(--light);
+  --press:inset 6px 6px 14px var(--dark), inset -6px -6px 14px var(--light);
+  --press-sm:inset 3px 3px 7px var(--dark), inset -3px -3px 7px var(--light);
+
+  --r-lg:34px;
+  --r-md:24px;
+  --r-sm:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans SC","Nunito Sans","PingFang SC","Microsoft YaHei",sans-serif;
+  font-size:15.5px;line-height:1.75;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+img{max-width:100%;display:block}
+h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:-.015em}
+p{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:12px}
+.wrap{width:min(1180px,calc(100% - 44px));margin-inline:auto}
+#highlight,#modules,#loops,#design,#roles,#version,#deploy,#gallery,#faq{scroll-margin-top:96px}
+.section{padding:80px 0}
+.section-head{max-width:680px;margin-bottom:44px}
+.section-head.is-center{text-align:center;margin-inline:auto}
+.section-head.is-center .kicker{justify-content:center}
+.section-head.is-center .sub{margin-inline:auto}
+.kicker{display:inline-flex;align-items:center;gap:9px;font-size:13px;color:var(--ink-2);letter-spacing:.06em}
+.kicker i{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px rgba(47,109,246,.14)}
+.section-head h2{margin-top:14px;font-size:clamp(24px,2.9vw,36px);line-height:1.3}
+.section-head .sub{margin-top:14px;color:var(--ink-2);max-width:58ch}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:15px 28px;border:0;border-radius:999px;background:var(--bg);box-shadow:var(--raise-sm);
+  font-weight:600;cursor:pointer;transition:box-shadow .28s ease,transform .28s ease,color .28s ease;
+}
+.btn:hover{box-shadow:var(--press-sm);transform:translateY(1px)}
+.btn:active{box-shadow:var(--press-sm)}
+.btn-primary{color:var(--accent)}
+.btn-lg{padding:18px 36px;font-size:16.5px}
+.btn-quiet{color:var(--ink-2)}.btn-quiet:hover{color:var(--ink)}
+.card{background:var(--bg);border-radius:var(--r-lg);box-shadow:var(--raise);padding:34px}
+.inset{background:var(--bg);border-radius:var(--r-md);box-shadow:var(--press)}
+
+/* 导航 */
+.nav-wrap{position:sticky;top:0;z-index:60;background:var(--bg);padding:16px 0}
+.nav{display:flex;align-items:center;gap:18px;padding:11px 12px 11px 16px;border-radius:999px;background:var(--bg);box-shadow:var(--raise-sm);position:relative}
+.brand{display:flex;align-items:center;gap:11px;padding-right:6px}
+.brand-mark{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;box-shadow:var(--raise-sm);background:var(--bg);flex:none}
+.brand-word{display:flex;flex-direction:column;line-height:1.15}
+.brand-word b{font-size:16.5px;letter-spacing:-.01em}
+.brand-word span{font-size:11px;color:var(--ink-3);letter-spacing:.14em}
+.nav-links{display:flex;gap:2px;margin-left:auto}
+.nav-links a{padding:9px 14px;border-radius:999px;font-size:14px;color:var(--ink-2);transition:box-shadow .28s,color .28s,background .28s}
+.nav-links a:hover,.nav-links a.is-current{box-shadow:var(--press-sm);color:var(--ink)}
+.nav-cta{padding:11px 22px;font-size:14px;font-weight:600;color:var(--accent)}
+.menu-btn{display:none;width:42px;height:42px;border:0;border-radius:50%;background:var(--bg);box-shadow:var(--raise-sm);cursor:pointer;margin-left:auto}
+.menu-btn svg{width:20px;height:20px}
+.mobile-menu{display:none;position:absolute;top:calc(100% + 14px);left:0;right:0;background:var(--bg);border-radius:var(--r-md);box-shadow:var(--raise);padding:12px;z-index:70}
+.mobile-menu a{display:block;padding:12px 16px;border-radius:14px;color:var(--ink-2);font-size:14.5px}
+.mobile-menu a:hover{box-shadow:var(--press-sm);color:var(--ink)}
+.mobile-menu.is-open{display:block}
+
+/* Hero */
+.hero{padding:64px 0 30px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:64px;align-items:center}
+.hero h1{font-size:clamp(30px,4.2vw,52px);line-height:1.22;letter-spacing:-.03em;margin-top:26px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .lead{margin-top:22px;color:var(--ink-2);max-width:48ch;font-size:16px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.hero-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:42px}
+.fact{padding:16px 18px;border-radius:var(--r-sm);box-shadow:var(--press-sm);background:var(--bg)}
+.fact b{display:block;font-size:14.5px}
+.fact span{font-size:12.5px;color:var(--ink-3)}
+.phone-card{background:var(--bg);border-radius:var(--r-lg);box-shadow:var(--raise);padding:26px;position:relative}
+.phone-well{position:relative;border-radius:26px;box-shadow:var(--press);padding:18px;overflow:hidden}
+.phone-screen{border-radius:18px;overflow:hidden;background:var(--bg);box-shadow:var(--raise-sm);aspect-ratio:16/10;position:relative}
+.phone-screen img{object-fit:cover;object-position:top;position:absolute;inset:24px 0 0 0;width:auto;height:auto;opacity:0;transition:opacity .8s ease}
+.phone-screen img.is-show{opacity:1}
+.shot-dots{display:flex;gap:10px;justify-content:center;margin-top:16px}
+.shot-dots button{width:34px;height:10px;border:0;border-radius:999px;background:var(--bg);box-shadow:var(--raise-sm);cursor:pointer;transition:box-shadow .25s}
+.shot-dots button.is-on{box-shadow:var(--press-sm);background:linear-gradient(90deg,var(--accent),#6ea0ff)}
+.demo-tag{position:absolute;top:14px;right:16px;font-size:11px;color:var(--ink-3);padding:4px 10px;border-radius:999px;box-shadow:var(--press-sm);background:var(--bg);z-index:2}
+.phone-foot{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:16px}
+.phone-foot .cell{padding:13px 16px;border-radius:14px;box-shadow:var(--press-sm);background:var(--bg)}
+.phone-foot .cell span{display:block;font-size:11.5px;color:var(--ink-3)}
+.phone-foot .cell b{font-size:15px;font-variant-numeric:tabular-nums}
+
+/* 关键数字条 */
+.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.stat{padding:24px 16px;border-radius:var(--r-md);box-shadow:var(--raise-sm);background:var(--bg);text-align:center}
+.stat b{display:block;font-size:clamp(26px,3.2vw,38px);font-weight:800;color:var(--accent);letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1}
+.stat span{display:block;margin-top:6px;font-size:12.5px;color:var(--ink-2)}
+
+/* 卡片网格 */
+.cap-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.cap-grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cap{padding:32px}
+.cap-ico{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;box-shadow:var(--press-sm);background:var(--bg);color:var(--accent);margin-bottom:20px}
+.cap-ico svg{width:26px;height:26px}
+.cap h3{font-size:19px}
+.cap .prob{margin-top:10px;font-size:13px;color:var(--accent);font-weight:600}
+.cap p{margin-top:8px;color:var(--ink-2);font-size:14.5px}
+.cap .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{font-size:12px;color:var(--ink-2);padding:5px 12px;border-radius:999px;box-shadow:var(--press-sm);background:var(--bg)}
+
+/* 模块卡（10 大功能） */
+.mod-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.mod{padding:26px 28px;border-radius:var(--r-md);box-shadow:var(--raise-sm);background:var(--bg);display:flex;gap:18px;align-items:flex-start}
+.mod .idx{flex:none;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;box-shadow:var(--press-sm);font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;font-size:16px}
+.mod h4{font-size:16.5px}
+.mod p{margin-top:6px;font-size:13.5px;color:var(--ink-2)}
+.mod .fix{margin-top:8px;font-size:12.5px;color:var(--ok);font-weight:600}
+
+/* 五大闭环 */
+.loop{padding:28px 30px;border-radius:var(--r-lg);box-shadow:var(--raise);background:var(--bg);margin-bottom:22px}
+.loop-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.loop-head .lt{font-size:18.5px;font-weight:700}
+.loop-head .badge{font-size:12px;color:#fff;background:var(--accent);padding:3px 12px;border-radius:999px;font-weight:600}
+.loop-head .badge.g{background:var(--ok)}.loop-head .badge.o{background:var(--warn)}
+.loop p.desc{margin-top:10px;color:var(--ink-2);font-size:14px;max-width:76ch}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px}
+.doc{display:inline-flex;flex-direction:column;align-items:center;gap:2px;padding:10px 14px;border-radius:14px;box-shadow:var(--press-sm);background:var(--bg);min-width:78px}
+.doc code{font-family:"Nunito Sans",monospace;font-weight:800;color:var(--accent);font-size:13.5px;letter-spacing:.02em}
+.doc span{font-size:11.5px;color:var(--ink-3)}
+.chain .sep{color:var(--ink-3);font-size:15px;font-weight:700}
+
+/* 关键设计 */
+.des-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.des{padding:28px 30px;border-radius:var(--r-md);box-shadow:var(--raise-sm);background:var(--bg)}
+.des .no{font-size:13px;font-weight:800;color:var(--ink-3);letter-spacing:.1em}
+.des h4{font-size:17px;margin-top:6px}
+.des p{margin-top:8px;font-size:13.8px;color:var(--ink-2)}
+.des p code{background:var(--bg);box-shadow:var(--press-sm);padding:1px 7px;border-radius:7px;font-size:12.5px;color:var(--accent);font-family:"Nunito Sans",monospace}
+
+/* 红线 */
+.redline{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:26px}
+.rl{display:flex;align-items:center;gap:14px;padding:20px 24px;border-radius:var(--r-md);box-shadow:var(--press-sm);background:var(--bg)}
+.rl .x{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--warn);font-weight:800}
+.rl b{font-size:15px}.rl span{display:block;font-size:12.5px;color:var(--ink-3)}
+
+/* 版本时间线 */
+.tl{position:relative;padding-left:34px}
+.tl::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:var(--dark)}
+.tl-item{position:relative;padding:0 0 26px}
+.tl-item::before{content:"";position:absolute;left:-30px;top:5px;width:16px;height:16px;border-radius:50%;background:var(--bg);box-shadow:var(--raise-sm)}
+.tl-item.key::before{background:var(--accent);box-shadow:0 0 0 4px rgba(47,109,246,.16)}
+.tl-item .v{font-weight:800;color:var(--accent);font-size:15px;font-variant-numeric:tabular-nums}
+.tl-item .s{font-size:13px;color:var(--ink-3);margin-left:8px}
+.tl-item p{margin-top:4px;font-size:14px;color:var(--ink-2)}
+
+/* 交付实施 */
+.dl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.dl{padding:30px}
+.dl h3{font-size:18px;display:flex;align-items:center;gap:12px}
+.dl h3 svg{width:24px;height:24px;color:var(--accent)}
+.dl p{margin-top:12px;color:var(--ink-2);font-size:14.2px}
+
+/* 画廊 */
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.shot{border:0;padding:14px;border-radius:var(--r-md);background:var(--bg);box-shadow:var(--raise);cursor:zoom-in;text-align:left;width:100%;transition:box-shadow .28s,transform .28s}
+.shot:hover{box-shadow:var(--raise-sm);transform:translateY(2px)}
+.shot .frame{border-radius:14px;overflow:hidden;box-shadow:var(--press-sm);aspect-ratio:16/10;background:var(--bg);position:relative}
+.shot .frame img{position:absolute;inset:24px 0 0 0;width:auto;height:auto;object-fit:cover;object-position:top;transition:transform .45s ease}
+.shot:hover .frame img{transform:scale(1.035)}
+.win-bar{position:absolute;top:0;left:0;right:0;height:24px;display:flex;align-items:center;gap:6px;padding:0 10px;background:linear-gradient(180deg,#eef2f8,#dde4ef);border-bottom:1px solid var(--dark);z-index:3}
+.win-bar i{width:7px;height:7px;border-radius:50%;display:block;flex:none}
+.win-bar .u{margin-left:8px;flex:1;height:10px;border-radius:99px;background:var(--bg);box-shadow:var(--press-sm)}
+.shot figcaption{margin-top:12px;font-size:13px;color:var(--ink-2);padding-inline:6px}
+.lightbox{position:fixed;inset:0;z-index:100;display:none;background:rgba(37,44,64,.72);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:36px;cursor:zoom-out}
+.lightbox.is-open{display:flex}
+.lightbox .box{max-width:1080px;width:100%;background:var(--bg);border-radius:var(--r-md);box-shadow:var(--raise);padding:16px;cursor:default}
+.lightbox .box img{border-radius:14px;width:100%;max-height:76vh;object-fit:contain}
+.lightbox .cap{padding:14px 10px 4px;font-size:14px;color:var(--ink-2);display:flex;justify-content:space-between;align-items:center;gap:16px}
+.lightbox .close{border:0;width:38px;height:38px;border-radius:50%;background:var(--bg);box-shadow:var(--raise-sm);cursor:pointer;font-size:16px;color:var(--ink-2)}
+
+/* FAQ */
+.faq-list{display:grid;gap:16px;max-width:880px;margin-inline:auto}
+details.faq{border-radius:var(--r-md);box-shadow:var(--raise-sm);background:var(--bg);padding:6px 26px}
+details.faq summary{list-style:none;cursor:pointer;padding:16px 0;font-weight:600;font-size:15.5px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary .pm{width:26px;height:26px;border-radius:50%;box-shadow:var(--press-sm);display:grid;place-items:center;flex:none;color:var(--accent);transition:transform .3s}
+details.faq[open] summary .pm{transform:rotate(45deg)}
+details.faq .body{padding:2px 0 18px;color:var(--ink-2);font-size:14.5px}
+
+/* CTA / 页脚 */
+.cta-card{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;padding:44px}
+.cta-card h3{font-size:clamp(20px,2.4vw,28px)}
+.cta-card p{margin-top:8px;color:var(--ink-2);max-width:52ch}
+.cta-actions{display:flex;gap:14px;flex-wrap:wrap}
+footer{padding:44px 0 56px;color:var(--ink-3);font-size:13px}
+.foot-grid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+.foot-links{display:flex;gap:20px}.foot-links a:hover{color:var(--ink)}
+
+@media (max-width:1020px){
+  .hero-grid{grid-template-columns:1fr;gap:44px}
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cap-grid.cols-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:720px){
+  .nav-links,.nav-cta{display:none}
+  .menu-btn{display:grid;place-items:center}
+  .cap-grid,.cap-grid.cols-3,.mod-grid,.des-grid,.redline,.dl-grid,.gallery{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero-facts{grid-template-columns:1fr}
+  .section{padding:60px 0}
+}
+</style>
+</head>
+<body>
+<div class="nav-wrap">
+  <div class="wrap">
+    <nav class="nav" aria-label="主导航">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2f6df6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
+        </span>
+        <span class="brand-word"><b>VangIoT 五金智造</b><span>IRONWARE MES · ERP</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#highlight">系统概览</a>
+        <a href="#modules">功能模块</a>
+        <a href="#loops">业务闭环</a>
+        <a href="#design">关键设计</a>
+        <a href="#roles">角色权限</a>
+        <a href="#version">版本沿革</a>
+        <a href="#gallery">功能截图</a>
+      </div>
+      <a class="btn nav-cta" href="#gallery">查看演示</a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="展开菜单">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#5b6580" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
+      <div class="mobile-menu" id="mobileMenu">
+        <a href="#highlight">系统概览</a>
+        <a href="#modules">功能模块</a>
+        <a href="#loops">业务闭环</a>
+        <a href="#design">关键设计</a>
+        <a href="#roles">角色权限</a>
+        <a href="#version">版本沿革</a>
+        <a href="#deploy">交付实施</a>
+        <a href="#gallery">功能截图</a>
+        <a href="#faq">常见问题</a>
+      </div>
+    </nav>
+  </div>
+</div>
+
+<main id="top">
+
+<!-- Hero -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="kicker"><i></i>Ironware 通用机械五金管理系统 V4.9</p>
+      <h1>单据流驱动业务流<br>业务流驱动<em>财务流</em></h1>
+      <p class="lead">
+        面向中小机械五金制造企业的集成化 MES + ERP 平台。
+        覆盖销售、采购、生产、质量、财务完整业务闭环，
+        业务单据自动转化为财务凭证，实现业财融合；每个环节都经 212 项自动化测试验证。
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="#loops">看五大业务闭环</a>
+        <a class="btn btn-quiet btn-lg" href="#design">看关键设计</a>
+      </div>
+      <div class="hero-facts">
+        <div class="fact"><b>业财融合</b><span>5 个触发点自动生成凭证并过账，账实相符</span></div>
+        <div class="fact"><b>生产可控</b><span>MPS 主计划、MRP 物料需求、工单成本归集</span></div>
+        <div class="fact"><b>移动作业</b><span>原生小程序，扫码报工收发，弱网离线不丢单</span></div>
+        <div class="fact"><b>安全合规</b><span>四条互斥红线、状态机单入口、单据不物理删除</span></div>
+      </div>
+    </div>
+
+    <div class="phone-card">
+      <span class="demo-tag">真实界面</span>
+      <div class="phone-well">
+        <div class="phone-screen" id="heroScreen">
+          <img src="assets/01-dashboard.jpg" alt="工作台驾驶舱界面" class="is-show">
+          <img src="assets/02-sales.jpg" alt="销售订单界面" loading="lazy">
+          <img src="assets/03-production.jpg" alt="生产工单界面" loading="lazy">
+          <img src="assets/04-finance.jpg" alt="财务凭证界面" loading="lazy">
+        </div>
+      </div>
+      <div class="shot-dots" id="heroDots" role="tablist" aria-label="界面切换">
+        <button class="is-on" aria-label="第 1 屏"></button>
+        <button aria-label="第 2 屏"></button>
+        <button aria-label="第 3 屏"></button>
+        <button aria-label="第 4 屏"></button>
+      </div>
+      <div class="phone-foot">
+        <div class="cell"><span>数据表</span><b>99</b></div>
+        <div class="cell"><span>后台控制器</span><b>73</b></div>
+        <div class="cell"><span>测试基线</span><b>212 项</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 关键数字 -->
+<section class="section" id="highlight" style="padding-top:40px">
+  <div class="wrap">
+    <div class="section-head is-center">
+      <p class="kicker"><i></i>系统概览</p>
+      <h2>规模与成熟度，用数字说话</h2>
+      <p class="sub">以「单据流驱动业务流、业务流驱动财务流」为主线，覆盖全工业生产流程。</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>10</b><span>大功能分组</span></div>
+      <div class="stat"><b>19</b><span>业务角色组</span></div>
+      <div class="stat"><b>31</b><span>单据类型前缀</span></div>
+      <div class="stat"><b>99</b><span>数据表</span></div>
+      <div class="stat"><b>212</b><span>自动化测试基线</span></div>
+      <div class="stat"><b>73</b><span>后台控制器</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 功能模块全景 -->
+<section class="section" id="modules">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker"><i></i>功能模块全景</p>
+      <h2>10 大分组 + 原生小程序，每一步都覆盖</h2>
+      <p class="sub">从报价到收款、从请购到付款、从计划到结案、从检验到放行。</p>
+    </div>
+    <div class="mod-grid">
+      <div class="mod"><span class="idx">01</span><div><h4>工作台</h4><p>我的待办汇聚全部流程审批统一入口；今日概览驾驶舱内嵌 echarts 三图：近 14 天单据趋势、状态分布、仓库库存金额。</p><span class="fix">→ 待办集中处理、经营数据一屏掌握</span></div></div>
+      <div class="mod"><span class="idx">02</span><div><h4>基础数据</h4><p>产品档案、规格 SKU、计量单位、分类、仓库/库区/库位三级、部门班组、设备机台、工序工艺路线、多层 BOM、检验标准、会计科目。</p><span class="fix">→ 统一主数据，一物一码</span></div></div>
+      <div class="mod"><span class="idx">03</span><div><h4>销售</h4><p>报价→合同→订单→出库→退货→发票→应收→收款全链路；提交自动校验客户信用额度，超额拦截；折扣/交期审批，批次 FIFO 结转成本。</p><span class="fix">→ 销售闭环可追溯，赊销风险前置</span></div></div>
+      <div class="mod"><span class="idx">04</span><div><h4>采购</h4><p>请购→订单→到货→来料检验→入库→发票→应付→付款全链路；MRP 需求自动合并为请购单；IQC 不合格支持退货与让步特批双路径。</p><span class="fix">→ 采购 ≠ 验收 ≠ 付款 红线贯穿</span></div></div>
+      <div class="mod"><span class="idx">05</span><div><h4>仓储</h4><p>调拨、盘点（差异超阈值追加财务复核）、实时库存与流水（负库存拦截）、收发存汇总、库存预警、批次 FIFO 推荐、四类二维码。</p><span class="fix">→ 库存实时准确、账实相符</span></div></div>
+      <div class="mod"><span class="idx">06</span><div><h4>生产</h4><p>MPS 主生产计划（需求归桶、粗能力负荷）、MRP 物料需求（BOM 多层递归）、工单下达结案、派工报工复核、BOM 限额领料 5% 容差。</p><span class="fix">→ 生产透明可控，投入产出可核算</span></div></div>
+      <div class="mod"><span class="idx">07</span><div><h4>质量</h4><p>IPQC 过程检验 / FQC 成品检验同套单据；检验标准按「产品 × 类型」自动带入；FQC 完工拦截；不合格一键生成返修/报废。</p><span class="fix">→ 质量拦截前置，处置可留痕</span></div></div>
+      <div class="mod"><span class="idx">08</span><div><h4>财务</h4><p>5 个触发点 + 内置模板自动生成记账凭证并过账；科目余额实时累计；往来明细账；期末结账/反结账；工单成本归集与差异分析。</p><span class="fix">→ 业财融合，凭证自动生成</span></div></div>
+      <div class="mod"><span class="idx">09</span><div><h4>审批中心</h4><p>流程模板按金额区间/扩展条件/优先级动态匹配；节点支持角色池、指定人、空角色自动跳过；总经理终审开关与阈值即时生效，全程留痕。</p><span class="fix">→ 审批规则灵活可配，零代码</span></div></div>
+      <div class="mod"><span class="idx">10</span><div><h4>系统 + 移动端</h4><p>参数 6 大分组即时生效、30 模块数据权限矩阵页面化、可视化打印模板；原生微信小程序按角色下发作业，支持弱网离线队列。</p><span class="fix">→ 车间一线移动作业，断网不丢单</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 五大业务闭环 -->
+<section class="section" id="loops">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker"><i></i>核心业务流程</p>
+      <h2>五大闭环：业务一动、财务即知</h2>
+      <p class="sub">每类单据走「制单 → 审批 → 过账」标准链路，全程双留痕。单据前缀即系统真实单号规则。</p>
+    </div>
+
+    <div class="loop">
+      <div class="loop-head"><span class="badge">闭环一</span><span class="lt">销售闭环 · 从报价到收款</span></div>
+      <p class="desc">提交订单自动校验客户信用额度，超额拦截并标记；订单审核后自动生成销售发票与应收单，防重复。</p>
+      <div class="chain">
+        <span class="doc"><code>BJ</code><span>报价</span></span><span class="sep">→</span>
+        <span class="doc"><code>HT-S</code><span>销售合同</span></span><span class="sep">→</span>
+        <span class="doc"><code>SO</code><span>销售订单</span></span><span class="sep">→</span>
+        <span class="doc"><code>CK</code><span>销售出库</span></span><span class="sep">→</span>
+        <span class="doc"><code>TH</code><span>退货入库</span></span><span class="sep">→</span>
+        <span class="doc"><code>FAP-S</code><span>销售发票</span></span><span class="sep">→</span>
+        <span class="doc"><code>AR</code><span>应收单</span></span><span class="sep">→</span>
+        <span class="doc"><code>SK</code><span>收款单</span></span>
+      </div>
+    </div>
+
+    <div class="loop">
+      <div class="loop-head"><span class="badge">闭环二</span><span class="lt">采购闭环 · 从请购到付款</span></div>
+      <p class="desc">需求部门请购（MRP 自动合并生成）→ 采购订单审批 → 到货登记 → 来料检验（合格/让步/退货三态）→ 入库暂估 → 发票应付 → 付款申请与执行。</p>
+      <div class="chain">
+        <span class="doc"><code>GQ</code><span>请购</span></span><span class="sep">→</span>
+        <span class="doc"><code>PO</code><span>采购订单</span></span><span class="sep">→</span>
+        <span class="doc"><code>DH</code><span>到货登记</span></span><span class="sep">→</span>
+        <span class="doc"><code>IQC</code><span>来料检验</span></span><span class="sep">→</span>
+        <span class="doc"><code>RK</code><span>采购入库</span></span><span class="sep">→</span>
+        <span class="doc"><code>FAP-P</code><span>采购发票</span></span><span class="sep">→</span>
+        <span class="doc"><code>AP</code><span>应付单</span></span><span class="sep">→</span>
+        <span class="doc"><code>FK-SQ</code><span>付款申请</span></span><span class="sep">→</span>
+        <span class="doc"><code>FK</code><span>付款单</span></span>
+      </div>
+    </div>
+
+    <div class="loop">
+      <div class="loop-head"><span class="badge g">闭环三</span><span class="lt">生产闭环 · 从计划到结案</span></div>
+      <p class="desc">MPS 汇总需求并校核粗能力 → 下达生成工单草稿（含工艺路线工序快照）→ 派工到班组/工位/人 → BOM 限额领料 → 报工复核 → IPQC 过程检验 → 完工入库（FQC 拦截可配）→ 结案自动归集三项成本。</p>
+      <div class="chain">
+        <span class="doc"><code>MPS</code><span>主生产计划</span></span><span class="sep">→</span>
+        <span class="doc"><code>WO</code><span>工单下达</span></span><span class="sep">→</span>
+        <span class="doc"><code>派工</code><span>班组工位</span></span><span class="sep">→</span>
+        <span class="doc"><code>LL</code><span>限额领料</span></span><span class="sep">→</span>
+        <span class="doc"><code>BG</code><span>报工复核</span></span><span class="sep">→</span>
+        <span class="doc"><code>QC</code><span>过程检验</span></span><span class="sep">→</span>
+        <span class="doc"><code>完工</code><span>入库</span></span><span class="sep">→</span>
+        <span class="doc"><code>JA</code><span>工单结案</span></span>
+      </div>
+    </div>
+
+    <div class="loop">
+      <div class="loop-head"><span class="badge o">闭环四</span><span class="lt">质量异常闭环 · 从检验到放行</span></div>
+      <p class="desc">检验判定不合格且不合格数 &gt; 0 时，一键生成返修单（FX）或报废单（BF）草稿：返修审核即扣库存、修好回库自动补单；报废审核即终态并自动生成报废凭证；全程 doc_log + 审批流水双留痕。</p>
+      <div class="chain">
+        <span class="doc"><code>IQC/IPQC/FQC</code><span>检验判定</span></span><span class="sep">→</span>
+        <span class="doc"><code>不合格</code><span>处置</span></span><span class="sep">→</span>
+        <span class="doc"><code>FX</code><span>返修单</span></span><span class="sep">→</span>
+        <span class="doc"><code>回库</code><span>修复补单</span></span><span class="sep">→</span>
+        <span class="doc"><code>BF</code><span>报废单</span></span><span class="sep">→</span>
+        <span class="doc"><code>核销</code><span>+ 报废凭证</span></span>
+      </div>
+    </div>
+
+    <div class="loop">
+      <div class="loop-head"><span class="badge">闭环五</span><span class="lt">财务闭环 · 从过账到报表</span></div>
+      <p class="desc">业务单据在审核/过账/提交瞬间触发凭证模板，自动生成记账凭证并校验借贷平衡；凭证生成即过账，科目余额实时累计；期末结账事务内结转损益，差错走红冲不删除。</p>
+      <div class="chain">
+        <span class="doc"><code>过账</code><span>业务单据</span></span><span class="sep">→</span>
+        <span class="doc"><code>PZ</code><span>凭证自动生成</span></span><span class="sep">→</span>
+        <span class="doc"><code>借贷</code><span>校验 + 过账</span></span><span class="sep">→</span>
+        <span class="doc"><code>余额</code><span>实时累计</span></span><span class="sep">→</span>
+        <span class="doc"><code>结账</code><span>/ 反结账</span></span><span class="sep">→</span>
+        <span class="doc"><code>报表</code><span>直查</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 关键设计 -->
+<section class="section" id="design">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker"><i></i>关键设计</p>
+      <h2>给懂行人的真东西</h2>
+      <p class="sub">状态机、审批引擎、权限红线、幂等防重、二维码签名、成本口径……每个环节都经 212 项自动化测试验证。</p>
+    </div>
+    <div class="des-grid">
+      <div class="des"><span class="no">DESIGN 01</span><h4>统一状态机</h4><p>28 类单据状态变更只有单一入口，控制器禁止直接写 <code>status</code>；8 组白名单覆盖全部单据，非法流转抛异常并记日志。状态码全局不重复（0 草稿 … 9 已作废）。</p></div>
+      <div class="des"><span class="no">DESIGN 02</span><h4>审批引擎复用</h4><p>审批不进单据按钮，统一走「流程模板 → 实例 → 待办任务 → 日志」四层模型；按金额区间、扩展条件、优先级动态匹配；移动端与后台共用同一引擎。</p></div>
+      <div class="des"><span class="no">DESIGN 03</span><h4>三层权限 + 四条红线</h4><p>菜单可见性 → 动作级（19 角色 × 动作矩阵 <code>guard()</code>）→ 字段级（按角色裁剪成本/毛利/单价）。四条互斥红线由基类强制，不可授权绕过。</p></div>
+      <div class="des"><span class="no">DESIGN 04</span><h4>幂等与防重设计</h4><p>单号「前缀 + 日期 + 4 位流水」事务内行锁取号，不回退不重复；过账在事务内完成，任一失败全部回滚；移动端携带 <code>client_id</code> 服务端去重。</p></div>
+      <div class="des"><span class="no">DESIGN 05</span><h4>二维码签名</h4><p>单据/库位/SKU/批次四类码，内容仅「类型:单据类型:主键:签名」，签名 HMAC-SHA256 取 12 位；不含域名与明文长 URL，<code>换域名/换目录</code> 二维码仍有效。</p></div>
+      <div class="des"><span class="no">DESIGN 06</span><h4>库存单一实现</h4><p>库存增减只有一个实现：台账 + 批次 + 流水，后台与移动端共用；出库一律批次 FIFO；可用量 = <code>qty − qty_lock</code>，不足直接拦截，不允许负库存。</p></div>
+      <div class="des"><span class="no">DESIGN 07</span><h4>成本口径</h4><p>材料 = Σ 已过账领料 × SKU 成本；人工 = Σ 良品数 × 标准工时 × 费率（默认 50 元/h）；制造费用 = 人工 × 分摊比例（默认 0.15）；差异分析支持 CSV 导出。</p></div>
+      <div class="des"><span class="no">DESIGN 08</span><h4>移动端弱网设计</h4><p>小程序内置本地离线队列：断网入队并即时回执，联网时串行补传（防重入、断网预检）；配合服务端 <code>client_id</code> 幂等，弱网车间不丢单、不重复。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 角色与权限 -->
+<section class="section" id="roles">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker"><i></i>角色与权限</p>
+      <h2>21 个角色组，四条不可绕过的红线</h2>
+      <p class="sub">业务角色 19 个，安装脚本按固定 id 幂等写入；30 个模块可按角色配置「全部 / 本人」数据范围，多角色取并集，越权访问在详情/编辑/导出层被拦截。</p>
+    </div>
+    <div class="redline">
+      <div class="rl"><span class="x">✕</span><div><b>制单 ≠ 审核</b><span>同一人不可既做单据又自审</span></div></div>
+      <div class="rl"><span class="x">✕</span><div><b>采购 ≠ 验收 ≠ 付款</b><span>三岗分离，防止串通舞弊</span></div></div>
+      <div class="rl"><span class="x">✕</span><div><b>会计 ≠ 出纳</b><span>记账与资金岗强制互斥</span></div></div>
+      <div class="rl"><span class="x">✕</span><div><b>仓管不可写价格/成本/金额</b><span>库存数量与价值口径分离</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 版本沿革 -->
+<section class="section" id="version">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker"><i></i>版本沿革</p>
+      <h2>从一期骨架到业财融合</h2>
+      <p class="sub">2.0 起步，历经生产 MES、MRP、ERP 财务增强、质量检验、MPS、移动端六大阶段，当前版本 V4.9.0。</p>
+    </div>
+    <div class="card">
+      <div class="tl">
+        <div class="tl-item"><span class="v">2.0.x</span><span class="s">一期骨架</span><p>基础设施、主数据、采购/销售订单、仓储单据、库存台账、审批流程、二维码。</p></div>
+        <div class="tl-item"><span class="v">2.1 ~ 2.9</span><span class="s">二期生产 MES</span><p>工单下达与结案、派工、报工、报工复核、完工入库、生产进度、单据打印与导出。</p></div>
+        <div class="tl-item"><span class="v">3.0 / 3.1</span><span class="s">MRP 物料需求计划</span><p>BOM 多层递归展开、需求预测、净需求报表；一键生成请购单与工单草稿。</p></div>
+        <div class="tl-item key"><span class="v">4.0</span><span class="s">ERP 财务增强</span><p>新增 38 张表、25 个控制器，报价/合同/发票/应收应付/总账/成本全链路，9 套自动凭证模板与 AutoDoc 联动。</p></div>
+        <div class="tl-item"><span class="v">4.1 ~ 4.5</span><span class="s">质量与运营深化</span><p>返修/报废、库存预警 + FIFO 推荐、工作台驾驶舱、行级数据范围可配置、打印可视化与员工会员互通。</p></div>
+        <div class="tl-item"><span class="v">4.6 / 4.7</span><span class="s">MPS + 质量检验</span><p>主生产计划需求归集与粗能力负荷；IPQC/FQC 检验标准、待检队列、完工拦截、返修报废联动。</p></div>
+        <div class="tl-item"><span class="v">4.8</span><span class="s">财务结账与成本深化</span><p>期末结账/反结账、结转损益、工单成本自动归集、成本差异分析。</p></div>
+        <div class="tl-item key"><span class="v">4.9</span><span class="s">移动端 API + 原生小程序</span><p>登录鉴权、报工/复核/进度、审批、仓储、质检，离线队列与 client_id 幂等，测试基线达 212 项。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 交付与实施 -->
+<section class="section" id="deploy">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker"><i></i>交付与实施</p>
+      <h2>开箱即用，安全可控</h2>
+    </div>
+    <div class="dl-grid">
+      <div class="card dl">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7 L12 3 L20 7 V17 L12 21 L4 17 Z"/><path d="M4 7 L12 11 L20 7 M12 11 V21"/></svg>部署形态</h3>
+        <p>迅睿 CMS 应用插件，安装/卸载/升级脚本幂等；全新安装自动建表、建角色、建菜单、建流程模板与参数种子；重装 3 次不产生重复菜单、角色与流程模板。支持既有站点平滑加装或全新独立部署。</p>
+      </div>
+      <div class="card dl">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c.5-4 15.5-4 16 0"/></svg>账号机制</h3>
+        <p>员工档案按工号自动开号并与迅睿会员绑定，双向同步；移动端同工号密码登录，令牌仅存 SHA-256（默认 7 天），连续失败锁定 10 分钟。</p>
+      </div>
+      <div class="card dl">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 L20 6 V12 C20 17 16.5 20.5 12 22 C7.5 20.5 4 17 4 12 V6 Z"/><path d="M9 12l2 2 4-4"/></svg>数据安全</h3>
+        <p>单据不物理删除；全部写操作记日志；二维码带签名防伪造；敏感字段按角色隐藏；接口令牌仅存哈希，修改密码全端强制下线。</p>
+      </div>
+      <div class="card dl">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>质量保障</h3>
+        <p>212 项自动化测试覆盖主链路、权限越权、状态机、计划/成本/判定口径与移动端幂等，每次发版全量回归。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 功能截图 -->
+<section class="section" id="gallery">
+  <div class="wrap">
+    <div class="section-head is-center">
+      <p class="kicker"><i></i>功能截图</p>
+      <h2>所见即所得</h2>
+      <p class="sub">点击任意截图查看大图。</p>
+    </div>
+    <div class="gallery">
+      <button class="shot" data-full="assets/01-dashboard.jpg" data-cap="工作台 · 待办与驾驶舱三图"><span class="frame"><img src="assets/01-dashboard.jpg" alt="工作台截图" loading="lazy"></span><figcaption>工作台 · 待办与驾驶舱</figcaption></button>
+      <button class="shot" data-full="assets/02-sales.jpg" data-cap="销售管理 · 订单与信用额度校验"><span class="frame"><img src="assets/02-sales.jpg" alt="销售管理截图" loading="lazy"></span><figcaption>销售 · 订单与信用校验</figcaption></button>
+      <button class="shot" data-full="assets/03-production.jpg" data-cap="生产管理 · MPS/MRP 与工单"><span class="frame"><img src="assets/03-production.jpg" alt="生产管理截图" loading="lazy"></span><figcaption>生产 · MPS/MRP 工单</figcaption></button>
+      <button class="shot" data-full="assets/04-finance.jpg" data-cap="财务中心 · 自动凭证与科目余额"><span class="frame"><img src="assets/04-finance.jpg" alt="财务中心截图" loading="lazy"></span><figcaption>财务 · 自动凭证</figcaption></button>
+      <button class="shot" data-full="assets/05-warehouse.jpg" data-cap="仓储管理 · 实时库存与批次 FIFO"><span class="frame"><img src="assets/05-warehouse.jpg" alt="仓储管理截图" loading="lazy"></span><figcaption>仓储 · 库存与 FIFO</figcaption></button>
+      <button class="shot" data-full="assets/06-purchase.jpg" data-cap="采购管理 · 请购到付款全链路"><span class="frame"><img src="assets/06-purchase.jpg" alt="采购管理截图" loading="lazy"></span><figcaption>采购 · 全链路</figcaption></button>
+      <button class="shot" data-full="assets/07-quality.jpg" data-cap="质量检验 · IPQC/FQC 与不合格处置"><span class="frame"><img src="assets/07-quality.jpg" alt="质量检验截图" loading="lazy"></span><figcaption>质量 · 检验与处置</figcaption></button>
+      <button class="shot" data-full="assets/08-approval.jpg" data-cap="审批中心 · 流程模板与待办任务"><span class="frame"><img src="assets/08-approval.jpg" alt="审批中心截图" loading="lazy"></span><figcaption>审批 · 流程与待办</figcaption></button>
+      <button class="shot" data-full="assets/09-basedata.jpg" data-cap="基础数据 · 产品档案与多层 BOM"><span class="frame"><img src="assets/09-basedata.jpg" alt="基础数据截图" loading="lazy"></span><figcaption>基础数据 · BOM 档案</figcaption></button>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="section-head is-center">
+      <p class="kicker"><i></i>常见问题</p>
+      <h2>上手之前，先解答你的疑虑</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq" open><summary>这套系统和普通进销存有什么不同？<span class="pm">+</span></summary><div class="body">普通进销存只管"进、销、存"。Ironware 是 MES + ERP 一体化：向下延伸到 MPS/MRP 生产计划、工单派工报工、BOM 限额领料、IPQC/FQC 质量拦截；向上打通业财融合，业务单据过账瞬间自动生成记账凭证并过账，工单成本自动归集。</div></details>
+      <details class="faq"><summary>什么是"业财融合"？凭证要手工做吗？<span class="pm">+</span></summary><div class="body">不需要。系统在 5 个触发点（审核/过账/提交等）通过内置模板自动生成记账凭证，并校验借贷平衡后立即过账，科目余额实时累计。期末结账事务内结转损益，差错走红冲不删除，全程可审计。</div></details>
+      <details class="faq"><summary>车间网络不好，扫码报工会丢数据吗？<span class="pm">+</span></summary><div class="body">不会。原生微信小程序内置本地离线队列，断网时入队并即时回执，联网或启动时串行补传；配合服务端 client_id 幂等去重，弱网重放命中同键直接返回原单，做到不丢单、不重复。</div></details>
+      <details class="faq"><summary>权限能细到什么程度？会不会有人既采购又付款？<span class="pm">+</span></summary><div class="body">三层权限：菜单可见性 → 动作级（19 角色 × 动作矩阵）→ 字段级（按角色裁剪成本/毛利/单价）。四条互斥红线由基类强制、不可通过授权绕过：制单≠审核、采购≠验收≠付款、会计≠出纳、仓管不可写价格成本金额。</div></details>
+      <details class="faq"><summary>可以私有化部署吗？升级会不会搞乱已有数据？<span class="pm">+</span></summary><div class="body">支持源码交付与私有化部署，数据库全部运行在你自己的服务器上。安装/卸载/升级脚本幂等，全新安装自动建表建角色建菜单，重装 3 次也不产生重复菜单、角色与流程模板；单据不物理删除，全部写操作留日志。</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section" style="padding-top:20px">
+  <div class="wrap">
+    <div class="card cta-card">
+      <div>
+        <h3>让每一张单据，都自动走向财务</h3>
+        <p>销售、采购、生产、质量、财务——一套系统闭环，业财融合，今天上线明天就能跑单。</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-primary btn-lg" href="#gallery">再看一遍演示</a>
+        <a class="btn btn-quiet btn-lg" href="#top">返回顶部</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <span>© VangIoT · Ironware 通用机械五金管理系统 V4.9 — 集成化 MES + ERP 平台</span>
+    <div class="foot-links">
+      <a href="#modules">功能模块</a>
+      <a href="#loops">业务闭环</a>
+      <a href="#gallery">功能截图</a>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="截图预览">
+  <div class="box">
+    <img id="lbImg" src="" alt="功能截图大图">
+    <div class="cap"><span id="lbCap"></span><button class="close" id="lbClose" aria-label="关闭">✕</button></div>
+  </div>
+</div>
+
+<script>
+const menuBtn = document.getElementById('menuBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+menuBtn.addEventListener('click', () => {
+  const open = mobileMenu.classList.toggle('is-open');
+  menuBtn.setAttribute('aria-expanded', open);
+});
+mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  mobileMenu.classList.remove('is-open');
+  menuBtn.setAttribute('aria-expanded', 'false');
+}));
+
+const secs = [...document.querySelectorAll('main section[id]')];
+const links = [...document.querySelectorAll('.nav-links a')];
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    links.forEach(l => l.classList.toggle('is-current', l.getAttribute('href') === '#' + e.target.id));
+  });
+}, { rootMargin: '-40% 0px -55% 0px' });
+secs.forEach(s => io.observe(s));
+
+const heroImgs = [...document.querySelectorAll('#heroScreen img')];
+const heroDots = [...document.querySelectorAll('#heroDots button')];
+let heroIdx = 0, heroTimer;
+function showHero(i) {
+  heroIdx = i;
+  heroImgs.forEach((img, k) => img.classList.toggle('is-show', k === i));
+  heroDots.forEach((d, k) => d.classList.toggle('is-on', k === i));
+}
+heroDots.forEach((d, i) => d.addEventListener('click', () => { showHero(i); restartHero(); }));
+function restartHero() {
+  clearInterval(heroTimer);
+  heroTimer = setInterval(() => showHero((heroIdx + 1) % heroImgs.length), 4200);
+}
+restartHero();
+
+const lightbox = document.getElementById('lightbox');
+const lbImg = document.getElementById('lbImg');
+const lbCap = document.getElementById('lbCap');
+document.querySelectorAll('.shot').forEach(s => s.addEventListener('click', () => {
+  lbImg.src = s.dataset.full; lbImg.alt = s.dataset.cap; lbCap.textContent = s.dataset.cap;
+  lightbox.classList.add('is-open'); document.body.style.overflow = 'hidden';
+}));
+function closeLb() { lightbox.classList.remove('is-open'); document.body.style.overflow = ''; }
+lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLb(); });
+document.getElementById('lbClose').addEventListener('click', closeLb);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+
+// 美工化：为所有截图框添加浏览器窗口标题栏
+document.querySelectorAll('.phone-screen,.shot .frame').forEach(el => {
+  const bar = document.createElement('span');
+  bar.className = 'win-bar';
+  bar.innerHTML = '<i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span class="u"></span>';
+  el.prepend(bar);
+});
+</script>
+</body>
+</html>
